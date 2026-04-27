@@ -77,7 +77,7 @@ canvas:active{cursor:grabbing}
 
 <div class="glass" id="header">
   <h1>Maison avec Lucarnes — Visite 3D</h1>
-  <p>~130 m² habitables &nbsp;·&nbsp; 3 niveaux &nbsp;·&nbsp; Données électriques complètes &nbsp;·&nbsp; Cliquer sur une pièce</p>
+  <p>~130 m² habitables &nbsp;·&nbsp; 2 niveaux + toit plat &nbsp;·&nbsp; Données électriques complètes &nbsp;·&nbsp; Cliquer sur une pièce</p>
 </div>
 
 <div class="glass" id="legend">
@@ -111,7 +111,6 @@ canvas:active{cursor:grabbing}
 <div class="glass" id="ftabs">
   <button class="ftab on" data-f="rdc"><span class="dot" style="background:#C8A040"></span>Rez-de-chaussée</button>
   <button class="ftab" data-f="ss"><span class="dot" style="background:#7A50B0"></span>Sous-sol</button>
-  <button class="ftab" data-f="combles"><span class="dot" style="background:#508AB0"></span>Combles</button>
   <button class="ftab" data-f="all"><span class="dot" style="background:#508050"></span>Vue globale</button>
 </div>
 
@@ -231,50 +230,7 @@ const ROOMS={
      chauf:'Non chauffé',ecl:'Réglette atelier',
      equip:'Établi, Perceuse, Scie sauteuse, Grinder, Marteau, Tournevis, Casque, Boîtes rangement, Établi bois'},
   ],
-  combles:[
-    {id:'couloir2',name:'Couloir combles',level:'Combles',ico:'🪜',col:0x7888A0,
-     tx:4.25,tz:3.26,tw:7.35,td:1.31,th:2.0,elev:3.38,
-     area:'9,6 m²',dims:'7,35 m × 1,31 m',
-     prises:2,inter:3,volt:'230 V AC',circuit:'1 × 16 A',prot:'DDR 30 mA type AC',
-     tags:['2× Type E 16A','2× Interrupteur double','1× Interrupteur simple','Détecteur fumée obligatoire'],
-     chauf:'Radiateur électrique × 1',ecl:'Spots encastrés',
-     equip:'Couloir desserte 3 chambres + SDB, Palier escalier'},
-    {id:'ch1',name:'Chambre enfant 1',level:'Combles',ico:'🧒',col:0x5A9A70,
-     tx:4.25,tz:0.0,tw:4.03,td:3.26,th:2.0,elev:3.38,
-     area:'13,1 m²',dims:'4,03 m × 3,26 m',
-     prises:4,inter:2,volt:'230 V AC',circuit:'1 × 16 A',prot:'DDR 30 mA type AC',
-     tags:['3× Type E 16A','1× Interrupteur double','1× Interrupteur simple'],
-     chauf:'Radiateur électrique × 1',ecl:'Plafonnier + lampe de bureau',
-     equip:'Lit 90×190, Bureau, Étagères, Armoire, Tapis, Vue sur rue — lucarne double'},
-    {id:'ch2',name:'Chambre enfant 2',level:'Combles',ico:'👧',col:0xD08878,
-     tx:0.0,tz:0.0,tw:4.25,td:7.79,th:2.0,elev:3.38,
-     area:'33,1 m²',dims:'4,25 m × 7,79 m',
-     prises:5,inter:3,volt:'230 V AC',circuit:'1 × 16 A',prot:'DDR 30 mA type AC',
-     tags:['3× Type E 16A','2× Interrupteur double','1× Interrupteur simple'],
-     chauf:'Radiateur électrique × 1',ecl:'Plafonnier + veilleuse',
-     equip:'Lit 90×190, Bureau, Armoire, Tapis, Jouets, Commode, Grande chambre sous combles'},
-    {id:'invites',name:'Chambre d\'amis',level:'Combles',ico:'🛎️',col:0x7888C8,
-     tx:8.28,tz:0.0,tw:3.32,td:3.26,th:2.0,elev:3.38,
-     area:'10,8 m²',dims:'3,32 m × 3,26 m',
-     prises:4,inter:2,volt:'230 V AC',circuit:'1 × 16 A',prot:'DDR 30 mA type AC',
-     tags:['2× Type E 16A','1× Interrupteur double','1× Interrupteur simple'],
-     chauf:'Radiateur électrique × 1',ecl:'Spots encastrés',
-     equip:'Lit double 1,40m, Armoire, Commode, Miroir, Vue lucarne'},
-    {id:'sdb2',name:'SDB combles',level:'Combles',ico:'🚿',col:0x50AABB,
-     tx:10.32,tz:4.57,tw:2.51,td:3.22,th:2.0,elev:3.38,
-     area:'8,1 m²',dims:'2,51 m × 3,22 m',
-     prises:2,inter:1,volt:'12V TBTS zones 0-1 / 230V zone 3',circuit:'Circuit séparé ITT 30mA',prot:'DDR 30 mA type A obligatoire',
-     tags:['1× Type E 16A zone 3','1× Type C rasoir','NFC 15-100','Siphon de sol IP67'],
-     chauf:'Sèche-serviettes électrique 400W',ecl:'Hublot IP44',
-     equip:'Douche italienne, Lavabo, WC, Miroir'},
-    {id:'grenier',name:'Grenier / Rangements',level:'Combles',ico:'📦',col:0x887060,
-     tx:11.60,tz:0.0,tw:1.23,td:7.79,th:1.5,elev:3.38,
-     area:'9,6 m²',dims:'1,23 m × 7,79 m',
-     prises:2,inter:1,volt:'230 V AC',circuit:'1 × 16 A',prot:'DDR 30 mA',
-     tags:['1× Type E 16A','1× Interrupteur simple'],
-     chauf:'Non chauffé',ecl:'Réglette LED',
-     equip:'Rangements, Valises, Cartons, Combles techniques, Hauteur variable'},
-  ]
+  combles:[]
 };
 const ALLROOMS=[...ROOMS.rdc,...ROOMS.ss,...ROOMS.combles];
 
@@ -544,35 +500,25 @@ bx(0.055,0.88,0.055,M.frame,{x:W*0.22+3.1,y:y0-0.88,z:-1.5});
 bx(3.1,0.04,0.055,M.frame,{x:W*0.22,y:y0-0.02,z:-1.5});
 
 // ═══════════════════════════════════════════════════
-// ROOF
+// ROOF — TOIT PLAT
 // ═══════════════════════════════════════════════════
-step('Toiture…');
-tri([0,eaveY,0,W,eaveY,0,W,ridgeY,ridgeZ,0,eaveY,0,W,ridgeY,ridgeZ,0,ridgeY,ridgeZ]);
-tri([0,ridgeY,ridgeZ,W,ridgeY,ridgeZ,W,eaveY,D,0,ridgeY,ridgeZ,W,eaveY,D,0,eaveY,D]);
-tri([0,eaveY,0,0,ridgeY,ridgeZ,0,eaveY,D]);
-tri([W,eaveY,0,W,eaveY,D,W,ridgeY,ridgeZ]);
-bx(W+0.62,0.07,D+0.52,new THREE.MeshStandardMaterial({color:0x0E1620,roughness:0.92}),{x:-0.31,y:eaveY-0.04,z:-0.26});
-bx(W+0.42,0.13,0.20,M.roofRidge,{x:-0.21,y:ridgeY-0.065,z:ridgeZ-0.10});
-// Skylights (front slope)
-[W*0.26,W*0.66].forEach(sx=>{
-  const sz=ridgeZ*0.37,t=sz/ridgeZ,sy=eaveY+t*ridgeH,ang=Math.atan2(ridgeH,ridgeZ);
-  const sfr=new THREE.Mesh(new THREE.BoxGeometry(0.76,0.075,0.9),M.roofRidge);sfr.position.set(sx,sy,sz);sfr.rotation.x=-ang;scene.add(sfr);
-  const sgl=new THREE.Mesh(new THREE.PlaneGeometry(0.68,0.82),M.glass);sgl.position.set(sx,sy+0.04,sz);sgl.rotation.x=-ang;scene.add(sgl);
-});
-// DORMERS (4 on back)
-step('Lucarnes…');
-[1.1,3.8,8.5,10.8].forEach(dx=>{
-  const dW=0.88,dH=1.08,dD=0.80;
-  const t=(D-0.88-ridgeZ)/(D-ridgeZ),bY=ridgeY-t*ridgeH,dBase=bY-0.06;
-  bx(dW,dH,0.12,M.plaster,{x:dx,y:dBase,z:D-dD-0.12});
-  bx(0.10,dH,dD,M.plaster,{x:dx,y:dBase,z:D-dD});
-  bx(0.10,dH,dD,M.plaster,{x:dx+dW-0.10,y:dBase,z:D-dD});
-  tri([dx,dBase+dH,D-dD,dx+dW,dBase+dH,D-dD,dx+dW/2,dBase+dH+0.40,D-dD/2]);
-  tri([dx,dBase+dH,D,dx+dW/2,dBase+dH+0.40,D-dD/2,dx+dW,dBase+dH,D]);
-  tri([dx,dBase+dH,D-dD,dx,dBase+dH,D,dx+dW/2,dBase+dH+0.40,D-dD/2]);
-  tri([dx+dW,dBase+dH,D-dD,dx+dW/2,dBase+dH+0.40,D-dD/2,dx+dW,dBase+dH,D]);
-  mkWin(dx+dW/2,dBase+dH*0.5+0.06,D-dD-0.13,0.56,0.60,0,false);
-  [-1,1].forEach(s=>{const sh=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.58,0.04),M.shutterGrey);sh.position.set(dx+dW/2+s*0.43,dBase+dH*0.5+0.06,D-dD-0.14);scene.add(sh)});
+step('Toiture plate…');
+// Dalle de toit plate (légèrement plus large que la maison)
+const roofFlatMat=new THREE.MeshStandardMaterial({color:0x2A3038,roughness:0.88,metalness:0.06});
+bx(W+0.5,0.22,D+0.5,roofFlatMat,{x:-0.25,y:eaveY,z:-0.25});
+// Acrotère (rebord périphérique du toit plat)
+const acroMat=new THREE.MeshStandardMaterial({color:0xE8E4DC,roughness:0.9});
+bx(W+0.5,0.55,0.18,acroMat,{x:-0.25,y:eaveY+0.22,z:-0.25});   // avant
+bx(W+0.5,0.55,0.18,acroMat,{x:-0.25,y:eaveY+0.22,z:D+0.07});  // arrière
+bx(0.18,0.55,D+0.5,acroMat,{x:-0.43,y:eaveY+0.22,z:-0.25});   // gauche
+bx(0.18,0.55,D+0.5,acroMat,{x:W+0.07,y:eaveY+0.22,z:-0.25});  // droite
+// Gravillons / membrane sur le toit
+const gravelMat=new THREE.MeshStandardMaterial({color:0x606870,roughness:0.98,metalness:0.0});
+bx(W+0.08,0.04,D+0.08,gravelMat,{x:-0.04,y:eaveY+0.22,z:-0.04});
+// Éléments en toiture (VMC, gaines)
+[2.0,8.5].forEach(rx=>{
+  bx(0.5,0.4,0.5,new THREE.MeshStandardMaterial({color:0x888890,roughness:0.6,metalness:0.3}),{x:rx,y:eaveY+0.26,z:D*0.4});
+  bx(0.12,0.55,0.12,new THREE.MeshStandardMaterial({color:0x666670,roughness:0.5,metalness:0.4}),{x:rx+0.19,y:eaveY+0.66,z:D*0.4+0.19});
 });
 
 // ═══════════════════════════════════════════════════
@@ -609,10 +555,7 @@ furn(2.48,1.42,3.78,0xCCCCCC,7.48,yB+bVis,0.18);// smart car
 furn(1.98,1.68,4.48,0x2A3A4A,9.78,yB+bVis,0.18);// SUV
 furn(0.78,1.38,0.78,0xA0A0A8,8.38,yB+bVis,3.48);// boiler
 furn(0.62,1.18,0.62,0x808088,9.32,yB+bVis,3.48);// water heater
-// Attic beds
-furn(0.88,0.42,1.90,0x5A90A0,4.48,eaveY,0.28);
-furn(0.88,0.42,1.90,0xC05050,0.28,eaveY,2.98);
-furn(1.38,0.50,1.90,0x6080A0,8.98,eaveY,0.22);
+// (pas de combles)
 
 // ═══════════════════════════════════════════════════
 // ELECTRICAL OUTLETS (visual markers)
@@ -758,7 +701,7 @@ document.querySelectorAll('.ftab').forEach(btn=>{
     btn.classList.add('on');curFloor=btn.dataset.f;
     buildRooms(curFloor);buildLegend(curFloor);
     card.classList.remove('show');activeRoom=null;
-    const yMap={rdc:1.5,ss:-0.4,combles:4.5,all:2.0};
+    const yMap={rdc:1.5,ss:-0.4,all:2.0};
     tgt.y=yMap[curFloor]??1.5;camApply();
   });
 });
